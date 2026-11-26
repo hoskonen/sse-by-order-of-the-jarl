@@ -20,12 +20,11 @@ ObjectReference Property WhiterunPike03Material Auto
 ObjectReference Property WhiterunMaterialCrate Auto
 ; Built-state scenery, controlled together with the installed pikes.
 ObjectReference Property WhiterunNotice Auto
-ObjectReference Property WhiterunNoticeDagger Auto
+ObjectReference Property WhiterunProclamationBoard Auto
 ObjectReference Property WhiterunToolsAfter Auto
 ObjectReference Property WhiterunRag01 Auto
 ObjectReference Property WhiterunRag02 Auto
 ObjectReference Property WhiterunRag03 Auto
-ObjectReference Property WhiterunToolsHammer Auto
 
 Event OnInit()
     Debug.Trace("[BTOOTJ] Initialized!")
@@ -66,7 +65,9 @@ Event OnUpdateGameTime()
         UnregisterForUpdateGameTime()
         Return
     EndIf
-    PromoteDueHeads(Utility.GetCurrentGameTime())
+    float currentDay = Utility.GetCurrentGameTime()
+    Debug.Trace("[BTOOTJ] Game-time promotion callback: game day=" + currentDay)
+    PromoteDueHeads(currentDay)
     ScheduleNextPromotion()
 EndEvent
 
@@ -217,8 +218,8 @@ Bool Function WhiterunFinishedSceneReferencesReady()
         Debug.Trace("[BTOOTJ] Whiterun display refresh skipped: WhiterunNotice is unfilled")
         Return False
     EndIf
-    If !WhiterunNoticeDagger
-        Debug.Trace("[BTOOTJ] Whiterun display refresh skipped: WhiterunNoticeDagger is unfilled")
+    If !WhiterunProclamationBoard
+        Debug.Trace("[BTOOTJ] Whiterun display refresh skipped: WhiterunProclamationBoard is unfilled")
         Return False
     EndIf
     If !WhiterunToolsAfter
@@ -237,10 +238,6 @@ Bool Function WhiterunFinishedSceneReferencesReady()
         Debug.Trace("[BTOOTJ] Whiterun display refresh skipped: WhiterunRag03 is unfilled")
         Return False
     EndIf
-    If !WhiterunToolsHammer
-        Debug.Trace("[BTOOTJ] Whiterun display refresh skipped: WhiterunToolsHammer is unfilled")
-        Return False
-    EndIf
     Return True
 EndFunction
 
@@ -253,9 +250,8 @@ Function ReconcileWhiterunConstruction(Bool abBuilt)
     SetWhiterunReferenceEnabled(WhiterunPike03Material, !abBuilt)
     SetWhiterunReferenceEnabled(WhiterunMaterialCrate, !abBuilt)
     SetWhiterunReferenceEnabled(WhiterunNotice, abBuilt)
-    SetWhiterunReferenceEnabled(WhiterunNoticeDagger, abBuilt)
+    SetWhiterunReferenceEnabled(WhiterunProclamationBoard, abBuilt)
     SetWhiterunReferenceEnabled(WhiterunToolsAfter, abBuilt)
-    SetWhiterunReferenceEnabled(WhiterunToolsHammer, abBuilt)
     SetWhiterunReferenceEnabled(WhiterunRag01, abBuilt)
     SetWhiterunReferenceEnabled(WhiterunRag02, abBuilt)
     SetWhiterunReferenceEnabled(WhiterunRag03, abBuilt)
